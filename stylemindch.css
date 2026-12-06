@@ -1,0 +1,585 @@
+
+/* ========================================
+   MIND CHALLENGE
+   Main Stylesheet
+   ======================================== */
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #100d2b;
+    --surface: #1b1740;
+    --surface-light: #252052;
+    --purple: #8257ff;
+    --blue: #36b8ff;
+    --gold: #ffd166;
+    --white: #ffffff;
+    --muted: #b9b5d3;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--white);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* 2. HEADER */
+
+.top-bar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(16, 13, 43, 0.95);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    font-size: 29px;
+}
+
+.menu-button {
+    display: none;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 22px;
+}
+
+/* 3. HERO SECTION */
+
+.hero-section {
+    min-height: 510px;
+    padding: 75px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 80% 45%,
+            rgba(130, 87, 255, 0.19),
+            transparent 35%
+        ),
+        linear-gradient(135deg, #100d2b, #17113d);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.welcome-text,
+.section-label {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: clamp(45px, 7vw, 76px);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.hero-content h1 span {
+    color: var(--blue);
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 480px;
+    margin-top: 22px;
+    font-size: 16px;
+}
+
+.primary-button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(110deg, var(--purple), #4b9fff);
+    color: var(--white);
+    font-weight: bold;
+    font-size: 15px;
+    box-shadow: 0 8px 25px rgba(103, 78, 255, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(103, 78, 255, 0.45);
+}
+
+.primary-button span {
+    margin-left: 12px;
+}
+
+.hero-tagline {
+    color: var(--muted);
+    margin-top: 18px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* 4. BRAIN DISPLAY */
+
+.brain-display {
+    width: 280px;
+    height: 280px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(130, 87, 255, 0.22),
+        rgba(54, 184, 255, 0.04),
+        transparent 70%
+    );
+}
+
+.brain-circle {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #33216e, #171c53);
+    border: 2px solid rgba(54, 184, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 105px;
+    box-shadow:
+        0 0 30px rgba(130, 87, 255, 0.35),
+        inset 0 0 25px rgba(54, 184, 255, 0.15);
+    animation: brainFloat 3s ease-in-out infinite;
+}
+
+@keyframes brainFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.floating-symbol {
+    position: absolute;
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.symbol-one {
+    top: 15px;
+    right: 35px;
+}
+
+.symbol-two {
+    bottom: 30px;
+    left: 15px;
+}
+
+.symbol-three {
+    top: 45%;
+    right: 0;
+    color: var(--blue);
+}
+
+/* 5. PLAYER STATISTICS */
+
+.stats-section {
+    padding: 35px 9%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    background: #151137;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.stat-card {
+    text-align: center;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.stat-icon {
+    font-size: 25px;
+}
+
+.stat-card h3 {
+    font-size: 26px;
+    color: var(--gold);
+    margin-top: 5px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* 6. GAME CATEGORIES */
+
+.categories-section {
+    padding: 75px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    text-align: left;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    color: var(--white);
+    min-height: 205px;
+    transition: transform 0.25s, border-color 0.25s,
+                background 0.25s;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--purple);
+    background: var(--surface-light);
+}
+
+.category-icon {
+    font-size: 35px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.category-link {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* 7. DAILY CHALLENGE */
+
+.daily-section {
+    margin: 10px 9% 70px;
+    padding: 30px;
+    border-radius: 17px;
+    border: 1px solid rgba(255, 209, 102, 0.25);
+    background: linear-gradient(
+        110deg,
+        #29205a,
+        #172b55
+    );
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.daily-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.daily-icon {
+    font-size: 42px;
+}
+
+.daily-content h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.daily-content p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.secondary-button {
+    padding: 12px 20px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 9px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+
+.secondary-button:hover {
+    background: var(--gold);
+    color: #17132f;
+}
+
+/* 8. FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 35px 20px;
+    background: #0b0920;
+    border-top: 1px solid var(--border);
+}
+
+.footer h3 {
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer .copyright {
+    margin-top: 17px;
+    font-size: 11px;
+}
+
+/* 9. TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .hero-section {
+        padding: 60px 6%;
+    }
+
+    .brain-display {
+        width: 220px;
+        height: 220px;
+    }
+
+    .brain-circle {
+        width: 155px;
+        height: 155px;
+        font-size: 80px;
+    }
+
+    .categories-section {
+        padding: 60px 6%;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .daily-section {
+        margin-left: 6%;
+        margin-right: 6%;
+    }
+}
+
+/* 10. MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .top-bar {
+        min-height: 65px;
+        padding: 12px 5%;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .logo-icon {
+        font-size: 24px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 55px 7% 45px;
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 49px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .brain-display {
+        width: 190px;
+        height: 190px;
+    }
+
+    .brain-circle {
+        width: 135px;
+        height: 135px;
+        font-size: 70px;
+    }
+
+    .stats-section {
+        padding: 25px 5%;
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 14px 5px;
+    }
+
+    .stat-card h3 {
+        font-size: 22px;
+    }
+
+    .stat-card p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .categories-section {
+        padding: 55px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .category-card {
+        min-height: 175px;
+        padding: 21px;
+    }
+
+    .daily-section {
+        margin: 5px 5% 50px;
+        padding: 23px;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .daily-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .daily-content h2 {
+        font-size: 20px;
+    }
+
+    .secondary-button {
+        width: 100%;
+    }
+}
+
+/* 11. SMALL PHONE SUPPORT */
+
+@media (max-width: 360px) {
+
+    .hero-content h1 {
+        font-size: 41px;
+    }
+
+    .logo {
+        font-size: 13px;
+    }
+
+    .stat-card {
+        padding: 12px 3px;
+    }
+
+    .stat-card p {
+        font-size: 8px;
+    }
+
+    .category-card h3 {
+        font-size: 16px;
+    }
+
+    .daily-content h2 {
+        font-size: 18px;
+    }
+}
