@@ -15,6 +15,7 @@
 
 <body>
 
+    <!-- HEADER -->
     <header class="top-bar">
         <a href="index.html" class="logo">
             <span class="logo-icon">🧠</span>
@@ -29,144 +30,269 @@
     <main>
 
         <!-- HOME SECTION -->
-        <section class="hero-section" id="home">
+        <div id="homeScreen">
 
-            <div class="hero-content">
-                <p class="welcome-text">WELCOME TO THE ULTIMATE BRAIN GAME</p>
+            <section class="hero-section" id="home">
 
-                <h1>
-                    CHALLENGE<br>
-                    YOUR <span>MIND.</span>
-                </h1>
+                <div class="hero-content">
+                    <p class="welcome-text">
+                        WELCOME TO THE ULTIMATE BRAIN GAME
+                    </p>
 
-                <p class="hero-description">
-                    Test your intelligence, sharpen your memory,
-                    solve puzzles and discover how far your mind can go.
+                    <h1>
+                        CHALLENGE<br>
+                        YOUR <span>MIND.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Test your intelligence, sharpen your memory,
+                        solve puzzles and discover how far your mind can go.
+                    </p>
+
+                    <button class="primary-button" id="playButton">
+                        PLAY NOW <span>➜</span>
+                    </button>
+
+                    <p class="hero-tagline">
+                        Think Fast. Think Smart. Win Big.
+                    </p>
+                </div>
+
+                <div class="brain-display">
+                    <div class="brain-circle">🧠</div>
+                    <span class="floating-symbol symbol-one">✦</span>
+                    <span class="floating-symbol symbol-two">?</span>
+                    <span class="floating-symbol symbol-three">+</span>
+                </div>
+
+            </section>
+
+            <!-- PLAYER STATISTICS -->
+            <section class="stats-section" id="stats">
+
+                <div class="stat-card">
+                    <span class="stat-icon">🏆</span>
+                    <h3 id="playerLevel">1</h3>
+                    <p>LEVEL</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">⭐</span>
+                    <h3 id="playerScore">0</h3>
+                    <p>POINTS</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">🔥</span>
+                    <h3 id="playerStreak">0</h3>
+                    <p>STREAK</p>
+                </div>
+
+            </section>
+
+            <!-- GAME CATEGORIES -->
+            <section class="categories-section" id="categories">
+
+                <div class="section-heading">
+                    <p class="section-label">CHOOSE YOUR BATTLE</p>
+                    <h2>Brain Challenges</h2>
+                    <p>Select a category and put your mind to the test.</p>
+                </div>
+
+                <div class="category-grid">
+
+                    <button class="category-card" data-category="logic">
+                        <span class="category-icon">🔢</span>
+                        <h3>Logic Master</h3>
+                        <p>Crack patterns and solve tricky puzzles.</p>
+                        <span class="category-link">PLAY NOW →</span>
+                    </button>
+
+                    <button class="category-card" data-category="memory">
+                        <span class="category-icon">🧩</span>
+                        <h3>Memory Test</h3>
+                        <p>Test how much information you can remember.</p>
+                        <span class="category-link">PLAY NOW →</span>
+                    </button>
+
+                    <button class="category-card" data-category="difference">
+                        <span class="category-icon">👀</span>
+                        <h3>Spot the Difference</h3>
+                        <p>Find the odd one out and notice details.</p>
+                        <span class="category-link">PLAY NOW →</span>
+                    </button>
+
+                    <button class="category-card" data-category="math">
+                        <span class="category-icon">➗</span>
+                        <h3>Math Attack</h3>
+                        <p>Challenge yourself with quick calculations.</p>
+                        <span class="category-link">PLAY NOW →</span>
+                    </button>
+
+                    <button class="category-card" data-category="word">
+                        <span class="category-icon">🔤</span>
+                        <h3>Word Genius</h3>
+                        <p>Unscramble words and test your vocabulary.</p>
+                        <span class="category-link">PLAY NOW →</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- DAILY CHALLENGE -->
+            <section class="daily-section" id="dailyChallenge">
+
+                <div class="daily-content">
+                    <span class="daily-icon">⚡</span>
+
+                    <div>
+                        <p class="section-label">SPECIAL CHALLENGE</p>
+                        <h2>Daily Brain Challenge</h2>
+                        <p>A new challenge to keep your mind active every day.</p>
+                    </div>
+                </div>
+
+                <button class="secondary-button" id="dailyButton">
+                    EXPLORE CHALLENGE
+                </button>
+
+            </section>
+
+        </div>
+
+        <!-- GAMEPLAY SCREEN -->
+        <section id="gameScreen" hidden>
+
+            <div class="game-container">
+
+                <!-- GAME HEADER -->
+                <div class="game-header">
+
+                    <button class="back-button" id="backButton">
+                        ← Back
+                    </button>
+
+                    <div class="game-title">
+                        <span>🔢</span>
+                        <h2 id="gameCategoryTitle">Logic Master</h2>
+                    </div>
+
+                </div>
+
+                <!-- GAME INFORMATION -->
+                <div class="game-info">
+
+                    <div class="game-info-card">
+                        <span>LEVEL</span>
+                        <strong id="gameLevel">1 / 100</strong>
+                    </div>
+
+                    <div class="game-info-card">
+                        <span>SCORE</span>
+                        <strong id="gameScore">0</strong>
+                    </div>
+
+                    <div class="game-info-card">
+                        <span>COINS</span>
+                        <strong id="gameCoins">0</strong>
+                    </div>
+
+                </div>
+
+                <!-- LEVEL PROGRESS -->
+                <div class="level-progress">
+                    <div class="progress-label">
+                        <span>YOUR PROGRESS</span>
+                        <span id="progressText">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressBar"></div>
+                    </div>
+                </div>
+
+                <!-- PUZZLE CARD -->
+                <div class="puzzle-card">
+
+                    <p class="puzzle-label">SOLVE THIS PUZZLE</p>
+
+                    <h2 id="puzzleQuestion">
+                        Get ready for your first challenge!
+                    </h2>
+
+                    <p id="puzzleInstruction">
+                        Choose the correct answer below.
+                    </p>
+
+                    <div id="puzzleVisual" class="puzzle-visual"></div>
+
+                    <!-- ANSWER OPTIONS -->
+                    <div id="answerOptions" class="answer-options">
+
+                        <button class="answer-option" data-answer="0">
+                            Option A
+                        </button>
+
+                        <button class="answer-option" data-answer="1">
+                            Option B
+                        </button>
+
+                        <button class="answer-option" data-answer="2">
+                            Option C
+                        </button>
+
+                        <button class="answer-option" data-answer="3">
+                            Option D
+                        </button>
+
+                    </div>
+
+                    <!-- FEEDBACK -->
+                    <p id="answerFeedback" aria-live="polite"></p>
+
+                    <!-- GAME CONTROLS -->
+                    <div class="game-controls">
+
+                        <button class="hint-button" id="hintButton">
+                            💡 USE HINT
+                        </button>
+
+                        <button class="submit-button" id="submitButton">
+                            SUBMIT ANSWER
+                        </button>
+
+                        <button class="next-button" id="nextButton" hidden>
+                            NEXT QUESTION →
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- GAME FOOTER -->
+                <p class="game-footer">
+                    Keep thinking. Every level makes you smarter!
                 </p>
 
-                <button class="primary-button" id="playButton">
-                    PLAY NOW <span>➜</span>
-                </button>
-
-                <p class="hero-tagline">
-                    Think Fast. Think Smart. Win Big.
-                </p>
-            </div>
-
-            <div class="brain-display">
-                <div class="brain-circle">
-                    🧠
-                </div>
-                <span class="floating-symbol symbol-one">✦</span>
-                <span class="floating-symbol symbol-two">?</span>
-                <span class="floating-symbol symbol-three">+</span>
             </div>
 
         </section>
-
-        <!-- PLAYER STATISTICS -->
-        <section class="stats-section" id="stats">
-
-            <div class="stat-card">
-                <span class="stat-icon">🏆</span>
-                <h3 id="playerLevel">1</h3>
-                <p>LEVEL</p>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-icon">⭐</span>
-                <h3 id="playerScore">0</h3>
-                <p>POINTS</p>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-icon">🔥</span>
-                <h3 id="playerStreak">0</h3>
-                <p>STREAK</p>
-            </div>
-
-        </section>
-
-        <!-- GAME CATEGORIES -->
-        <section class="categories-section" id="categories">
-
-            <div class="section-heading">
-                <p class="section-label">CHOOSE YOUR BATTLE</p>
-                <h2>Brain Challenges</h2>
-                <p>Select a category and put your mind to the test.</p>
-            </div>
-
-            <div class="category-grid">
-
-                <button class="category-card" data-category="logic">
-                    <span class="category-icon">🔢</span>
-                    <h3>Logic Master</h3>
-                    <p>Crack patterns and solve tricky puzzles.</p>
-                    <span class="category-link">PLAY NOW →</span>
-                </button>
-
-                <button class="category-card" data-category="memory">
-                    <span class="category-icon">🧩</span>
-                    <h3>Memory Test</h3>
-                    <p>Test how much information you can remember.</p>
-                    <span class="category-link">PLAY NOW →</span>
-                </button>
-
-                <button class="category-card" data-category="difference">
-                    <span class="category-icon">👀</span>
-                    <h3>Spot the Difference</h3>
-                    <p>Find the odd one out and notice details.</p>
-                    <span class="category-link">PLAY NOW →</span>
-                </button>
-
-                <button class="category-card" data-category="math">
-                    <span class="category-icon">➗</span>
-                    <h3>Math Attack</h3>
-                    <p>Challenge yourself with quick calculations.</p>
-                    <span class="category-link">PLAY NOW →</span>
-                </button>
-
-                <button class="category-card" data-category="word">
-                    <span class="category-icon">🔤</span>
-                    <h3>Word Genius</h3>
-                    <p>Unscramble words and test your vocabulary.</p>
-                    <span class="category-link">PLAY NOW →</span>
-                </button>
-
-            </div>
-
-        </section>
-
-        <!-- DAILY CHALLENGE -->
-        <section class="daily-section" id="dailyChallenge">
-            <div class="daily-content">
-                <span class="daily-icon">⚡</span>
-
-                <div>
-                    <p class="section-label">SPECIAL CHALLENGE</p>
-                    <h2>Daily Brain Challenge</h2>
-                    <p>A new challenge to keep your mind active every day.</p>
-                </div>
-            </div>
-
-            <button class="secondary-button" id="dailyButton">
-                EXPLORE CHALLENGE
-            </button>
-        </section>
-
-        <!-- FOOTER -->
-        <footer class="footer">
-            <h3>MIND CHALLENGE</h3>
-            <p>Think Fast. Think Smart. Win Big.</p>
-            <p class="copyright">
-                &copy; 2026 MIND CHALLENGE. All rights reserved.
-            </p>
-        </footer>
 
     </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>MIND CHALLENGE</h3>
+        <p>Think Fast. Think Smart. Win Big.</p>
+        <p class="copyright">
+            &copy; 2026 MIND CHALLENGE. All rights reserved.
+        </p>
+    </footer>
 
     <script src="game.js"></script>
 
 </body>
-  </html>
+    </html>
+    
                   
